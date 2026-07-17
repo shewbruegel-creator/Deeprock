@@ -1,0 +1,101 @@
+{
+  "id": "deeprock",
+  "title": "Deeprock",
+  "description": "Deeprock is a tabletop role-playing system of subterranean exploration, salvage, and survival. Delve the deep tunnels, manage your rig's integrity, and bring the haul back to the surface.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.365",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "Your Name Here",
+      "email": "you@example.com",
+      "discord": "yourhandle",
+      "url": "https://example.com"
+    }
+  ],
+  "esmodules": [
+    "module/deeprock.mjs"
+  ],
+  "styles": [
+    "css/deeprock.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": { "htmlFields": ["biography"] },
+      "vehicle": { "htmlFields": ["biography"] }
+    },
+    "Item": {
+      "wound": {},
+      "illness": { "htmlFields": ["description"] },
+      "weapon": { "htmlFields": ["description"] },
+      "armor": { "htmlFields": ["description"] },
+      "vehiclePart": { "htmlFields": ["description"] },
+      "ammunition": { "htmlFields": ["description"] },
+      "perk": { "htmlFields": ["description"] },
+      "energySource": { "htmlFields": ["description"] },
+      "tool": { "htmlFields": ["description"] },
+      "consumable": { "htmlFields": ["description"] },
+      "resource": { "htmlFields": ["description"] }
+    }
+  },
+  "packs": [
+    {
+      "name": "deeprock-hazards",
+      "label": "Deeprock: Hazards",
+      "system": "deeprock",
+      "path": "packs/deeprock-hazards",
+      "type": "Item",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "deeprock-rollable-tables",
+      "label": "Deeprock: Rollable Tables",
+      "system": "deeprock",
+      "path": "packs/deeprock-rollable-tables",
+      "type": "RollTable",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "media": [
+    {
+      "type": "cover",
+      "url": "systems/deeprock/media/cover.webp",
+      "thumbnail": "systems/deeprock/media/thumbnail.webp"
+    }
+  ],
+  "primaryTokenAttribute": "fatigue",
+  "secondaryTokenAttribute": "morale",
+  "initiative": "1d20 + @attributes.reflex.value",
+  "grid": {
+    "type": 1,
+    "distance": 5,
+    "units": "ft",
+    "diagonals": 0
+  },
+  "background": "systems/deeprock/media/background.webp",
+  "url": "https://github.com/yourname/deeprock",
+  "manifest": "https://github.com/yourname/deeprock/releases/latest/download/system.json",
+  "download": "https://github.com/yourname/deeprock/releases/download/v0.1.0/deeprock-v0.1.0.zip",
+  "readme": "https://github.com/yourname/deeprock/blob/main/README.md",
+  "bugs": "https://github.com/yourname/deeprock/issues",
+  "changelog": "https://github.com/yourname/deeprock/blob/main/CHANGELOG.md",
+  "license": "LICENSE.txt",
+  "socket": true,
+  "persistentStorage": false
+}

@@ -1,0 +1,136 @@
+<div class="tab inventory {{tab.cssClass}}" data-group="primary" data-tab="inventory">
+
+  <section class="inventory-section">
+    <h3>{{localize "DEEPROCK.Weapons"}}</h3>
+    <ol class="item-list">
+      {{#each inventory.weapon as |item|}}
+      <li class="item-row" data-item-id="{{item.id}}">
+        <img class="item-img" src="{{item.img}}">
+        <span class="item-name">{{item.name}}</span>
+        <span class="item-detail">{{item.system.category}}</span>
+        <span class="item-detail">{{item.system.damage}} ({{item.system.damageType}})</span>
+        <button type="button" class="equip-btn {{#if item.system.equipped}}equipped{{/if}}" data-action="itemEquip" data-item-id="{{item.id}}">
+          {{#if item.system.equipped}}{{localize "DEEPROCK.Equipped"}}{{else}}{{localize "DEEPROCK.Unequipped"}}{{/if}}
+        </button>
+        <a class="item-control" data-action="itemEdit" data-item-id="{{item.id}}"><i class="fas fa-edit"></i></a>
+        <a class="item-control" data-action="itemDelete" data-item-id="{{item.id}}"><i class="fas fa-trash"></i></a>
+      </li>
+      {{else}}
+      <li class="item-empty">{{localize "DEEPROCK.NoItems"}}</li>
+      {{/each}}
+    </ol>
+  </section>
+
+  <section class="inventory-section">
+    <h3>{{localize "DEEPROCK.Ammunition"}}</h3>
+    <ol class="item-list">
+      {{#each inventory.ammunition as |item|}}
+      <li class="item-row" data-item-id="{{item.id}}">
+        <img class="item-img" src="{{item.img}}">
+        <span class="item-name">{{item.name}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.Caliber"}}: {{item.system.caliber}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.Quantity"}}: {{item.system.quantity}}</span>
+        <a class="item-control" data-action="itemEdit" data-item-id="{{item.id}}"><i class="fas fa-edit"></i></a>
+        <a class="item-control" data-action="itemDelete" data-item-id="{{item.id}}"><i class="fas fa-trash"></i></a>
+      </li>
+      {{else}}
+      <li class="item-empty">{{localize "DEEPROCK.NoItems"}}</li>
+      {{/each}}
+    </ol>
+  </section>
+
+  <section class="inventory-section">
+    <h3>{{localize "DEEPROCK.Consumables"}}</h3>
+    <ol class="item-list">
+      {{#each inventory.consumable as |item|}}
+      <li class="item-row" data-item-id="{{item.id}}">
+        <img class="item-img" src="{{item.img}}">
+        <span class="item-name">{{item.name}}</span>
+        <span class="item-detail">{{item.system.type}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.Quantity"}}: {{item.system.quantity}}</span>
+        <a class="item-control" data-action="itemEdit" data-item-id="{{item.id}}"><i class="fas fa-edit"></i></a>
+        <a class="item-control" data-action="itemDelete" data-item-id="{{item.id}}"><i class="fas fa-trash"></i></a>
+      </li>
+      {{else}}
+      <li class="item-empty">{{localize "DEEPROCK.NoItems"}}</li>
+      {{/each}}
+    </ol>
+  </section>
+
+  <section class="inventory-section">
+    <h3>{{localize "DEEPROCK.Armor"}}</h3>
+    <ol class="item-list">
+      {{#each inventory.armor as |item|}}
+      <li class="item-row" data-item-id="{{item.id}}">
+        <img class="item-img" src="{{item.img}}">
+        <span class="item-name">{{item.name}}</span>
+        <span class="item-detail">+{{item.system.bonus}} {{localize "DEEPROCK.Armor"}}</span>
+        <span class="item-detail">{{item.system.condition.value}}/{{item.system.condition.max}}</span>
+        <button type="button" class="equip-btn {{#if item.system.equipped}}equipped{{/if}}" data-action="itemEquip" data-item-id="{{item.id}}">
+          {{#if item.system.equipped}}{{localize "DEEPROCK.Equipped"}}{{else}}{{localize "DEEPROCK.Unequipped"}}{{/if}}
+        </button>
+        <a class="item-control" data-action="itemEdit" data-item-id="{{item.id}}"><i class="fas fa-edit"></i></a>
+        <a class="item-control" data-action="itemDelete" data-item-id="{{item.id}}"><i class="fas fa-trash"></i></a>
+      </li>
+      {{else}}
+      <li class="item-empty">{{localize "DEEPROCK.NoItems"}}</li>
+      {{/each}}
+    </ol>
+  </section>
+
+  <section class="inventory-section">
+    <h3>{{localize "DEEPROCK.Tools"}}</h3>
+    <ol class="item-list">
+      {{#each inventory.tool as |item|}}
+      <li class="item-row" data-item-id="{{item.id}}">
+        <img class="item-img" src="{{item.img}}">
+        <span class="item-name">{{item.name}}</span>
+        <span class="item-detail">{{item.system.type}}</span>
+        <span class="item-detail">{{item.system.condition.value}}/{{item.system.condition.max}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.Quantity"}}: {{item.system.quantity}}</span>
+        <a class="item-control" data-action="itemEdit" data-item-id="{{item.id}}"><i class="fas fa-edit"></i></a>
+        <a class="item-control" data-action="itemDelete" data-item-id="{{item.id}}"><i class="fas fa-trash"></i></a>
+      </li>
+      {{else}}
+      <li class="item-empty">{{localize "DEEPROCK.NoItems"}}</li>
+      {{/each}}
+    </ol>
+  </section>
+
+  <section class="inventory-section">
+    <h3>{{localize "DEEPROCK.EnergySources"}}</h3>
+    <ol class="item-list">
+      {{#each inventory.energySource as |item|}}
+      <li class="item-row" data-item-id="{{item.id}}">
+        <img class="item-img" src="{{item.img}}">
+        <span class="item-name">{{item.name}}</span>
+        <span class="item-detail">{{item.system.type}}</span>
+        <span class="item-detail">{{item.system.condition.value}}/{{item.system.condition.max}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.Quantity"}}: {{item.system.quantity}}</span>
+        <a class="item-control" data-action="itemEdit" data-item-id="{{item.id}}"><i class="fas fa-edit"></i></a>
+        <a class="item-control" data-action="itemDelete" data-item-id="{{item.id}}"><i class="fas fa-trash"></i></a>
+      </li>
+      {{else}}
+      <li class="item-empty">{{localize "DEEPROCK.NoItems"}}</li>
+      {{/each}}
+    </ol>
+  </section>
+
+  <section class="inventory-section">
+    <h3>{{localize "DEEPROCK.Resources"}}</h3>
+    <ol class="item-list">
+      {{#each inventory.resource as |item|}}
+      <li class="item-row" data-item-id="{{item.id}}">
+        <img class="item-img" src="{{item.img}}">
+        <span class="item-name">{{item.name}}</span>
+        <span class="item-detail">{{item.system.type}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.Quantity"}}: {{item.system.quantity}}</span>
+        <a class="item-control" data-action="itemEdit" data-item-id="{{item.id}}"><i class="fas fa-edit"></i></a>
+        <a class="item-control" data-action="itemDelete" data-item-id="{{item.id}}"><i class="fas fa-trash"></i></a>
+      </li>
+      {{else}}
+      <li class="item-empty">{{localize "DEEPROCK.NoItems"}}</li>
+      {{/each}}
+    </ol>
+  </section>
+</div>

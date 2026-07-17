@@ -1,0 +1,20 @@
+<div class="tab attributes {{tab.cssClass}}" data-group="primary" data-tab="attributes">
+  <div class="attribute-groups">
+    {{#each attributeGroups as |group|}}
+    <div class="attribute-group">
+      <div class="attribute-row">
+        <label class="attribute-label">{{group.label}}</label>
+        <input type="number" class="value-box attribute-box" name="{{group.path}}" value="{{group.value}}">
+      </div>
+      <ul class="skill-list">
+        {{#each group.skills as |skill|}}
+        <li class="skill-row">
+          <label class="skill-label">{{skill.label}}</label>
+          <input type="number" class="value-box skill-box" name="{{skill.path}}" value="{{skill.value}}">
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+    {{/each}}
+  </div>
+</div>

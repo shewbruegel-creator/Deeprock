@@ -1,0 +1,51 @@
+<div class="tab combat {{tab.cssClass}}" data-group="primary" data-tab="combat">
+
+  <section class="armor-summary">
+    <h3>{{localize "DEEPROCK.Armor"}}</h3>
+    <div class="armor-total">
+      <span class="armor-value">{{combat.totalArmor}}</span>
+      <span class="armor-breakdown">({{combat.baseArmor}} {{localize "DEEPROCK.Base"}} + {{combat.armorBonus}} {{localize "DEEPROCK.Gear"}})</span>
+    </div>
+    {{#if combat.equippedArmorNames.length}}
+    <div class="equipped-armor-names">
+      {{#each combat.equippedArmorNames as |n|}}<span class="tag">{{n}}</span>{{/each}}
+    </div>
+    {{/if}}
+  </section>
+
+  <section class="equipped-weapons">
+    <h3>{{localize "DEEPROCK.EquippedWeapons"}}</h3>
+    {{#each combat.equippedWeapons as |weapon|}}
+    <div class="weapon-card" data-item-id="{{weapon.id}}">
+      <div class="weapon-card-header">
+        <img class="item-img" src="{{weapon.img}}">
+        <span class="item-name">{{weapon.name}}</span>
+        {{#if weapon.jammed}}<span class="jammed-tag">{{localize "DEEPROCK.Jammed"}}</span>{{/if}}
+      </div>
+      <div class="weapon-card-body">
+        <span class="item-detail">{{weapon.damage}} ({{weapon.damageType}})</span>
+        <span class="item-detail">{{localize "DEEPROCK.ArmorPiercing"}}: {{weapon.armorPiercing}}</span>
+        <label class="clip-field">
+          {{localize "DEEPROCK.Clip"}}:
+          <input type="number" class="value-box clip-current" data-item-id="{{weapon.id}}" value="{{weapon.clipValue}}">
+          <span class="clip-sep">/</span>
+          <span class="clip-max">{{weapon.clipMax}}</span>
+        </label>
+        {{#if (eq weapon.weaponType "ranged")}}
+        <label class="ammo-field">
+          {{localize "DEEPROCK.Ammo"}}:
+          <select class="ammo-select" data-item-id="{{weapon.id}}">
+            <option value="">&mdash;</option>
+            {{#each weapon.matchingAmmo as |ammo|}}
+            <option value="{{ammo.id}}" {{#if (eq weapon.selectedAmmo ammo.id)}}selected{{/if}}>{{ammo.name}} ({{ammo.quantity}})</option>
+            {{/each}}
+          </select>
+        </label>
+        {{/if}}
+      </div>
+    </div>
+    {{else}}
+    <p class="item-empty">{{localize "DEEPROCK.NoWeaponsEquipped"}}</p>
+    {{/each}}
+  </section>
+</div>

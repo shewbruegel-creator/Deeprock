@@ -1,0 +1,53 @@
+{
+  "DEEPROCK": {
+    "SheetLabel": {
+      "Character": "Deeprock Character Sheet",
+      "Vehicle": "Deeprock Vehicle Sheet"
+    },
+    "Name": "Name",
+
+    "Tabs": {
+      "Attributes": "Attributes",
+      "Conditions": "Conditions",
+      "Inventory": "Inventory",
+      "Combat": "Combat",
+      "Perks": "Perks"
+    },
+
+    "Fatigue": "Fatigue",
+    "Taint": "Taint",
+    "Wounds": "Wounds",
+    "Illnesses": "Illnesses",
+    "Penalty": "Penalty",
+    "Stage": "Stage",
+    "TotalConditionPenalty": "Total Condition Penalty",
+    "DropWoundsHere": "Drag Wound items here",
+    "DropIllnessHere": "Drag Illness items here",
+
+    "Weapons": "Weapons",
+    "Ammunition": "Ammunition",
+    "Consumables": "Consumables",
+    "Armor": "Armor",
+    "Tools": "Tools",
+    "EnergySources": "Energy Sources",
+    "Resources": "Resources",
+    "Equipped": "Equipped",
+    "Unequipped": "Unequipped",
+    "NoItems": "No items yet",
+    "Caliber": "Caliber",
+    "Quantity": "Qty",
+
+    "EquippedWeapons": "Equipped Weapons",
+    "Base": "Base",
+    "Gear": "Gear",
+    "Jammed": "Jammed",
+    "ArmorPiercing": "AP",
+    "Clip": "Clip",
+    "Ammo": "Ammo",
+    "NoWeaponsEquipped": "No weapons equipped",
+
+    "Perks": "Perks",
+    "Prerequisites": "Prerequisites",
+    "DropPerksHere": "Drag Perk items here"
+  }
+}
