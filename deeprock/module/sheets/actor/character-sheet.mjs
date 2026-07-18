@@ -1,64 +1,8 @@
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 
-/** Attributes with their governed skills, in display order. */
-const ATTRIBUTE_GROUPS = [
-  {
-    key: "build", label: "Build",
-    skills: [
-      { key: "athletics", label: "Athletics" },
-      { key: "brawling", label: "Brawling" },
-      { key: "heavyGuns", label: "Heavy Guns" },
-      { key: "toughness", label: "Toughness" },
-      { key: "health", label: "Health" },
-      { key: "meleeWeapons", label: "Melee Weapons" }
-    ]
-  },
-  {
-    key: "reflex", label: "Reflex",
-    skills: [
-      { key: "agility", label: "Agility" },
-      { key: "pistols", label: "Pistols" },
-      { key: "rifles", label: "Rifles" },
-      { key: "driving", label: "Driving" },
-      { key: "thrownWeapons", label: "Thrown Weapons" },
-      { key: "thievery", label: "Thievery" }
-    ]
-  },
-  {
-    key: "grit", label: "Grit",
-    skills: [
-      { key: "deception", label: "Deception" },
-      { key: "animalKen", label: "Animal Ken" },
-      { key: "carousing", label: "Carousing" },
-      { key: "command", label: "Command" },
-      { key: "persuasion", label: "Persuasion" },
-      { key: "willpower", label: "Willpower" }
-    ]
-  },
-  {
-    key: "wits", label: "Wits",
-    skills: [
-      { key: "chemistry", label: "Chemistry" },
-      { key: "engineering", label: "Engineering" },
-      { key: "explosives", label: "Explosives" },
-      { key: "metalworking", label: "Metalworking" },
-      { key: "medicine", label: "Medicine" },
-      { key: "research", label: "Research" }
-    ]
-  },
-  {
-    key: "senses", label: "Senses",
-    skills: [
-      { key: "marksmanship", label: "Marksmanship" },
-      { key: "pathfinding", label: "Pathfinding" },
-      { key: "perception", label: "Perception" },
-      { key: "stealth", label: "Stealth" },
-      { key: "bushcraft", label: "Bushcraft" },
-      { key: "foraging", label: "Foraging" }
-    ]
-  }
-];
+import { ATTRIBUTE_GROUPS } from "../../config.mjs";
+import { rollSkillTest } from "../../dice/skill-test.mjs";
 
 /** Item types that appear as their own section in the Inventory tab. */
 const INVENTORY_TYPES = ["weapon", "ammunition", "consumable", "armor", "tool", "energySource", "resource"];
@@ -76,7 +20,9 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
       itemEdit: this.#onItemEdit,
       itemDelete: this.#onItemDelete,
       itemEquip: this.#onItemEquip,
-      adjustValue: this.#onAdjustValue
+      adjustValue: this.#onAdjustValue,
+      itemAdjustQuantity: this.#onItemAdjustQuantity,
+      rollSkill: this.#onRollSkill
     }
   };
 
@@ -345,5 +291,17 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     if (!track) return;
     const next = Math.max(track.min, Math.min(track.max, track.value + delta));
     await this.actor.update({ [`system.${path}.value`]: next });
+  }
+
+  static async #onItemAdjustQuantity(event, target) {
+    const item = this.actor.items.get(target.dataset.itemId);
+    if (!item) return;
+    const delta = Number(target.dataset.delta) || 0;
+    const next = Math.max(0, (item.system.quantity ?? 0) + delta);
+    await item.update({ "system.quantity": next });
+  }
+
+  static async #onRollSkill(event, target) {
+    await rollSkillTest(this.actor, target.dataset.skill);
   }
 }

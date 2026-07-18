@@ -2,9 +2,14 @@
   "DEEPROCK": {
     "SheetLabel": {
       "Character": "Deeprock Character Sheet",
-      "Vehicle": "Deeprock Vehicle Sheet"
+      "Vehicle": "Deeprock Vehicle Sheet",
+      "EnergySource": "Deeprock Energy Source Sheet"
     },
     "Name": "Name",
+    "EnergyType": "Energy Type",
+    "Complexity": "Complexity",
+    "Rarity": "Rarity",
+    "Description": "Description",
 
     "Tabs": {
       "Attributes": "Attributes",
@@ -36,6 +41,9 @@
     "NoItems": "No items yet",
     "Caliber": "Caliber",
     "Quantity": "Qty",
+    "Condition": "Condition",
+    "Capacity": "Capacity",
+    "Damage": "Damage",
 
     "EquippedWeapons": "Equipped Weapons",
     "Base": "Base",
@@ -48,6 +56,24 @@
 
     "Perks": "Perks",
     "Prerequisites": "Prerequisites",
-    "DropPerksHere": "Drag Perk items here"
+    "DropPerksHere": "Drag Perk items here",
+
+    "RollSkill": "Roll",
+    "Roll": "Roll",
+    "RollDialogTitle": "{skill} Test",
+    "RollDialogPrompt": "Difficulty Penalty called by the GM for this test (0 if none):",
+    "SkillSlider": "Skill Slider",
+    "PerkSlider": "Perk Slider",
+    "Testing": "Testing",
+    "TargetNumber": "Target Number",
+    "TotalPenalty": "Total Penalty",
+    "GoldenCritical": "Golden die: natural 1 - critical success (difficulty eased one step)",
+    "GoldenFumble": "Golden die: natural 20 - difficulty increased one step",
+    "ZeroSkillPenalty": "Untrained (0 skill): difficulty increased one step",
+    "SkillSliderApplied": "Skill Slider applied: difficulty eased one step",
+    "PerkSliderApplied": "Perk Slider applied: difficulty eased one step",
+    "Success": "Success",
+    "Failure": "Failure",
+    "SL": "SL"
   }
 }

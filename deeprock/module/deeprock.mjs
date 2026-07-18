@@ -1,5 +1,6 @@
 import * as models from "./data/index.mjs";
 import CharacterSheet from "./sheets/actor/character-sheet.mjs";
+import EnergySourceSheet from "./sheets/item/energy-source-sheet.mjs";
 
 Hooks.once("init", () => {
   console.log("Deeprock | Initializing system");
@@ -27,5 +28,11 @@ Hooks.once("init", () => {
     types: ["character"],
     makeDefault: true,
     label: "DEEPROCK.SheetLabel.Character"
+  });
+
+  foundry.documents.collections.Items.registerSheet("deeprock", EnergySourceSheet, {
+    types: ["energySource"],
+    makeDefault: true,
+    label: "DEEPROCK.SheetLabel.EnergySource"
   });
 });

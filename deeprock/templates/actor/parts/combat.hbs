@@ -23,11 +23,11 @@
         {{#if weapon.jammed}}<span class="jammed-tag">{{localize "DEEPROCK.Jammed"}}</span>{{/if}}
       </div>
       <div class="weapon-card-body">
-        <span class="item-detail">{{weapon.damage}} ({{weapon.damageType}})</span>
+        <span class="item-detail">{{localize "DEEPROCK.Damage"}}: <span class="value-box damage-box">{{weapon.damage}}</span> ({{weapon.damageType}})</span>
         <span class="item-detail">{{localize "DEEPROCK.ArmorPiercing"}}: {{weapon.armorPiercing}}</span>
         <label class="clip-field">
           {{localize "DEEPROCK.Clip"}}:
-          <input type="number" class="value-box clip-current" data-item-id="{{weapon.id}}" value="{{weapon.clipValue}}">
+          <input type="number" class="value-box clip-current" data-item-id="{{weapon.id}}" value="{{weapon.clipValue}}" min="0" max="{{weapon.clipMax}}">
           <span class="clip-sep">/</span>
           <span class="clip-max">{{weapon.clipMax}}</span>
         </label>

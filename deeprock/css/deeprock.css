@@ -156,10 +156,45 @@
   color: var(--dr-text-dim);
 }
 
+.deeprock .skill-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
 .deeprock .value-box {
-  width: 2.6em;
+  min-width: 2.6em;
   text-align: center;
-  padding: 0.1em 0.2em;
+  padding: 0.1em 0.3em;
+  display: inline-block;
+}
+
+.deeprock .skill-roll-btn {
+  width: 1.8em;
+  height: 1.8em;
+  padding: 0;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--dr-text-dim);
+}
+
+.deeprock .skill-roll-btn:hover {
+  background: var(--dr-accent);
+  border-color: var(--dr-accent);
+  color: var(--dr-bg);
+}
+
+.deeprock .damage-box {
+  font-weight: 700;
+  color: var(--dr-accent-bright);
+  background: var(--dr-panel-alt);
+  border-radius: 3px;
+}
+
+.deeprock .qty-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
 }
 
 .deeprock .attribute-box {
@@ -425,4 +460,169 @@
   font-size: 0.8em;
   color: var(--dr-text-dim);
   margin-top: 0.2em;
+}
+
+/* ---------- Chat card: skill test result ---------- */
+
+.deeprock-chat.skill-test {
+  font-family: "Signika", sans-serif;
+  border: 1px solid #4a443a;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.deeprock-chat.skill-test .chat-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+  padding: 0.3em 0.5em;
+  background: #24221e;
+  color: #e69955;
+}
+
+.deeprock-chat.skill-test .chat-sub {
+  font-size: 0.8em;
+  color: #a89d89;
+}
+
+.deeprock-chat.skill-test .chat-dice {
+  display: flex;
+  gap: 0.4em;
+  padding: 0.4em 0.5em;
+  background: #1b1a17;
+}
+
+.deeprock-chat.skill-test .die {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 2em;
+  padding: 0.2em 0.3em;
+  border: 1px solid #4a443a;
+  border-radius: 3px;
+  font-weight: 700;
+  color: #ded6c5;
+  background: #2c2a25;
+}
+
+.deeprock-chat.skill-test .die.golden {
+  border-color: #c77b3a;
+  color: #e69955;
+}
+
+.deeprock-chat.skill-test .die.reduced small {
+  font-weight: 400;
+  color: #a89d89;
+  text-decoration: line-through;
+}
+
+.deeprock-chat.skill-test .chat-details {
+  padding: 0.3em 0.5em;
+  font-size: 0.85em;
+  color: #ded6c5;
+}
+
+.deeprock-chat.skill-test .chat-note {
+  font-style: italic;
+  color: #a89d89;
+}
+
+.deeprock-chat.skill-test .chat-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.3em 0.5em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.deeprock-chat.skill-test.success .chat-result {
+  background: #5a8f6a;
+  color: #fff;
+}
+
+.deeprock-chat.skill-test.failure .chat-result {
+  background: #a53f3f;
+  color: #fff;
+}
+
+/* ---------- Item sheet: Energy Source (shared base for future item sheets) ---------- */
+
+.deeprock.item .sheet-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.5em;
+  background: var(--dr-panel);
+  border-bottom: 2px solid var(--dr-accent);
+}
+
+.deeprock.item .item-portrait {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border: 1px solid var(--dr-border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.deeprock.item .item-name {
+  font-size: 1.2em;
+  font-weight: 700;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  width: 100%;
+}
+
+.deeprock.item .item-name:hover,
+.deeprock.item .item-name:focus {
+  border-bottom-color: var(--dr-accent);
+}
+
+.deeprock.item .item-body {
+  padding: 0.75em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+}
+
+.deeprock.item .form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+}
+
+.deeprock.item .form-row label {
+  font-weight: 700;
+  color: var(--dr-accent-bright);
+  text-transform: uppercase;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.deeprock.item .form-row select {
+  flex: 1 1 auto;
+  max-width: 60%;
+}
+
+.deeprock.item .paired-fields {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+.deeprock.item .pair-sep {
+  color: var(--dr-text-dim);
+}
+
+.deeprock.item .description-row {
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.deeprock.item .description-row textarea {
+  width: 100%;
+  resize: vertical;
 }

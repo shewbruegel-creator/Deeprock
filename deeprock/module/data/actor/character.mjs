@@ -27,12 +27,12 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
       skills: new fields.SchemaField(skills),
 
       // Tracked situational values
-      fatigue: trackField({ max: 10 }),
+      fatigue: trackField({ max: 200 }),
       morale: trackField({ max: 10 }),
       visibility: trackField({ max: 10 }),
       speed: valueField(),
       cover: trackField({ max: 10 }),
-      taint: trackField({ max: 10 }),
+      taint: trackField({ max: 200 }),
 
       // Standalone values
       armor: valueField(),

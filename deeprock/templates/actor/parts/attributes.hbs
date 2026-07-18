@@ -10,7 +10,12 @@
         {{#each group.skills as |skill|}}
         <li class="skill-row">
           <label class="skill-label">{{skill.label}}</label>
-          <input type="number" class="value-box skill-box" name="{{skill.path}}" value="{{skill.value}}">
+          <span class="skill-controls">
+            <input type="number" class="value-box skill-box" name="{{skill.path}}" value="{{skill.value}}">
+            <button type="button" class="skill-roll-btn" data-action="rollSkill" data-skill="{{skill.key}}" title="{{localize 'DEEPROCK.RollSkill'}}">
+              <i class="fas fa-dice-d20"></i>
+            </button>
+          </span>
         </li>
         {{/each}}
       </ul>
