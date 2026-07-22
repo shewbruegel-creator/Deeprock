@@ -1,0 +1,34 @@
+<div class="wound-sheet">
+  <header class="sheet-header">
+    <img class="item-portrait" src="{{item.img}}" data-action="editImage" data-edit="img" alt="{{item.name}}">
+    <input class="item-name" type="text" name="name" value="{{item.name}}">
+  </header>
+
+  <div class="item-body">
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.WoundType"}}</label>
+      <select name="system.type">
+        {{#each woundTypes as |t|}}
+        <option value="{{t.key}}" {{#if t.selected}}selected{{/if}}>{{t.label}}</option>
+        {{/each}}
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Damage"}}</label>
+      <input type="number" class="value-box" name="system.damage" value="{{system.damage}}">
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Shock"}}</label>
+      <input type="number" class="value-box" name="system.shock" value="{{system.shock}}">
+    </div>
+
+    <div class="form-row penalty-row">
+      <label>{{localize "DEEPROCK.Penalty"}}</label>
+      <span class="value-box derived-value">{{system.penalty}}</span>
+    </div>
+
+  </div>
+</div>

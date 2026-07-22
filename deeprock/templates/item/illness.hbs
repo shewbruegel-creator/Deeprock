@@ -1,0 +1,36 @@
+<div class="illness-sheet">
+  <header class="sheet-header">
+    <img class="item-portrait" src="{{item.img}}" data-action="editImage" data-edit="img" alt="{{item.name}}">
+    <input class="item-name" type="text" name="name" value="{{item.name}}">
+  </header>
+
+  <div class="item-body">
+
+    <div class="stage-stepper">
+      <span class="stage-stepper-label">{{localize "DEEPROCK.Stage"}}</span>
+      <button type="button" class="tracker-btn" data-action="adjustStage" data-delta="-1">&minus;</button>
+      <span class="stage-stepper-value">{{system.stage}}/4</span>
+      <button type="button" class="tracker-btn" data-action="adjustStage" data-delta="1">+</button>
+      <span class="current-penalty">
+        {{localize "DEEPROCK.Penalty"}}: <span class="value-box derived-value">{{system.penalty}}</span>
+      </span>
+    </div>
+
+    <ol class="stage-list">
+      {{#each stages as |stage|}}
+      <li class="stage-row {{#if stage.current}}current{{/if}}">
+        <div class="stage-row-header">
+          <span class="stage-row-label">{{localize "DEEPROCK.Stage"}} {{stage.number}}</span>
+          {{#if stage.current}}<span class="stage-current-tag">{{localize "DEEPROCK.Current"}}</span>{{/if}}
+        </div>
+        <textarea name="system.descriptions.{{stage.index}}" rows="2" placeholder="{{localize 'DEEPROCK.StageDescriptionPlaceholder'}}">{{stage.description}}</textarea>
+        <label class="stage-penalty-field">
+          {{localize "DEEPROCK.Penalty"}}
+          <input type="number" class="value-box" name="system.penalties.{{stage.index}}" value="{{stage.penalty}}">
+        </label>
+      </li>
+      {{/each}}
+    </ol>
+
+  </div>
+</div>

@@ -1,0 +1,113 @@
+<div class="ranged-weapon-sheet">
+  <header class="sheet-header">
+    <img class="item-portrait" src="{{item.img}}" data-action="editImage" data-edit="img" alt="{{item.name}}">
+    <input class="item-name" type="text" name="name" value="{{item.name}}">
+    <label class="equipped-toggle">
+      <input type="checkbox" name="system.equipped" {{#if system.equipped}}checked{{/if}}>
+      {{localize "DEEPROCK.Equipped"}}
+    </label>
+  </header>
+
+  <div class="item-body">
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.GovernedBySkill"}}</label>
+      <select name="system.skill">
+        {{#each skills as |s|}}
+        <option value="{{s.key}}" {{#if s.selected}}selected{{/if}}>{{s.label}}</option>
+        {{/each}}
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.ArmorPiercing"}}</label>
+      <input type="number" class="value-box" name="system.armorPiercing" value="{{system.armorPiercing}}">
+    </div>
+
+    <div class="form-row wound-slots-row">
+      <label>{{localize "DEEPROCK.Damage"}}</label>
+      <div class="wound-slots">
+        <div class="wound-slot" data-wound-field="wound">
+          {{#if wound}}
+          <div class="wound-slot-filled">
+            <span class="wound-slot-name">{{wound.name}}</span>
+            <span class="wound-slot-detail">{{wound.typeLabel}} ({{localize "DEEPROCK.Penalty"}} {{wound.penalty}})</span>
+            <button type="button" class="wound-slot-clear" data-action="clearWoundSlot" data-wound-field="wound" title="{{localize 'DEEPROCK.ClearSlot'}}">&times;</button>
+          </div>
+          {{else}}
+          <span class="wound-slot-empty">{{localize "DEEPROCK.DropWoundHere"}}</span>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Reliability"}}</label>
+      <input type="number" class="value-box" name="system.reliability" value="{{system.reliability}}" min="1" max="20">
+    </div>
+
+    <div class="form-row rof-row">
+      <label>{{localize "DEEPROCK.RateOfFire"}}</label>
+      <div class="rof-fields">
+        <input type="number" class="value-box" name="system.rof1" value="{{system.rof1}}">
+        <span class="rof-sep">/</span>
+        <input type="number" class="value-box" name="system.rof2" value="{{system.rof2}}">
+        <span class="rof-sep">/</span>
+        <input type="number" class="value-box" name="system.rof3" value="{{system.rof3}}">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Caliber"}}</label>
+      <select name="system.caliber">
+        {{#each calibers as |c|}}
+        <option value="{{c.key}}" {{#if c.selected}}selected{{/if}}>{{c.label}}</option>
+        {{/each}}
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Ammunition"}}</label>
+      {{#if hasActor}}
+      <select name="system.ammunition" class="ammo-select">
+        <option value="">&mdash;</option>
+        {{#each ammoOptions as |a|}}
+        <option value="{{a.id}}" {{#if a.selected}}selected{{/if}}>{{a.label}}</option>
+        {{/each}}
+      </select>
+      {{else}}
+      <span class="ammo-no-actor">{{localize "DEEPROCK.NoActorForAmmo"}}</span>
+      {{/if}}
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Clip"}}</label>
+      <div class="paired-fields">
+        <input type="number" class="value-box" name="system.clip.value" value="{{system.clip.value}}" min="0">
+        <span class="pair-sep">/</span>
+        <input type="number" class="value-box" name="system.clip.max" value="{{system.clip.max}}" min="0">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Concealment"}}</label>
+      <input type="number" class="value-box" name="system.concealment" value="{{system.concealment}}" min="1" max="200">
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Complexity"}}</label>
+      <input type="number" class="value-box" name="system.complexity" value="{{system.complexity}}" min="1" max="200">
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Rarity"}}</label>
+      <input type="number" class="value-box" name="system.rarity" value="{{system.rarity}}" min="1" max="200">
+    </div>
+
+    <div class="form-row description-row">
+      <label>{{localize "DEEPROCK.Description"}}</label>
+      <textarea name="system.description" rows="4">{{system.description}}</textarea>
+    </div>
+
+  </div>
+</div>

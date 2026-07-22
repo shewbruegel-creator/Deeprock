@@ -1,11 +1,12 @@
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 
-import { ATTRIBUTE_GROUPS } from "../../config.mjs";
+import { ATTRIBUTE_GROUPS, CALIBER_LABELS, WOUND_TYPE_LABELS, SKILL_LABELS, RESOURCE_TYPE_LABELS } from "../../config.mjs";
 import { rollSkillTest } from "../../dice/skill-test.mjs";
+import { resolveWoundSlot } from "../item/wound-drop-mixin.mjs";
 
 /** Item types that appear as their own section in the Inventory tab. */
-const INVENTORY_TYPES = ["weapon", "ammunition", "consumable", "armor", "tool", "energySource", "resource"];
+const INVENTORY_TYPES = ["meleeWeapon", "rangedWeapon", "thrownWeapon", "ammunition", "consumable", "armor", "tool", "energySource", "resource"];
 
 export default class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
@@ -22,6 +23,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
       itemEquip: this.#onItemEquip,
       adjustValue: this.#onAdjustValue,
       itemAdjustQuantity: this.#onItemAdjustQuantity,
+      itemAdjustStage: this.#onItemAdjustStage,
       rollSkill: this.#onRollSkill
     }
   };
@@ -77,7 +79,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
       case "attributes": this.#prepareAttributes(context); break;
       case "conditions": this.#prepareConditions(context); break;
       case "inventory": this.#prepareInventory(context); break;
-      case "combat": this.#prepareCombat(context); break;
+      case "combat": await this.#prepareCombat(context); break;
       case "perks": this.#preparePerks(context); break;
     }
     return context;
@@ -126,15 +128,28 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     context.wounds = wounds.map(w => {
       const penalty = w.system.penalty ?? 0;
       totalPenalty += penalty;
-      return { id: w.id, name: w.name, img: w.img, penalty, damageType: w.system.damageType };
+      return {
+        id: w.id,
+        name: w.name,
+        img: w.img,
+        damage: w.system.damage,
+        shock: w.system.shock,
+        typeLabel: WOUND_TYPE_LABELS[w.system.type] ?? w.system.type,
+        penalty
+      };
     });
 
     context.illnesses = illnesses.map(ill => {
-      const stageValue = ill.system.stage?.value ?? 0;
-      const stageMax = ill.system.stage?.max ?? 0;
-      const penalty = ill.system.penalties?.[stageValue - 1] ?? 0;
+      const penalty = ill.system.penalty ?? 0;
       totalPenalty += penalty;
-      return { id: ill.id, name: ill.name, img: ill.img, stageValue, stageMax, penalty };
+      return {
+        id: ill.id,
+        name: ill.name,
+        img: ill.img,
+        stage: ill.system.stage,
+        description: ill.system.descriptions?.[ill.system.stage - 1] ?? "",
+        penalty
+      };
     });
 
     totalPenalty += actor.system.fatigue?.value ?? 0;
@@ -150,12 +165,24 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     for (const type of INVENTORY_TYPES) {
       inventory[type] = items
         .filter(i => i.type === type)
-        .map(i => ({ id: i.id, name: i.name, img: i.img, system: i.system }));
+        .map(i => {
+          const entry = { id: i.id, name: i.name, img: i.img, system: i.system };
+          if (type === "ammunition" || type === "rangedWeapon") {
+            entry.caliberLabel = CALIBER_LABELS[i.system.caliber] ?? i.system.caliber;
+          }
+          if (type === "meleeWeapon" || type === "rangedWeapon") {
+            entry.skillLabel = SKILL_LABELS[i.system.skill] ?? i.system.skill;
+          }
+          if (type === "resource") {
+            entry.resourceTypeLabel = RESOURCE_TYPE_LABELS[i.system.type] ?? i.system.type;
+          }
+          return entry;
+        });
     }
     context.inventory = inventory;
   }
 
-  #prepareCombat(context) {
+  async #prepareCombat(context) {
     const items = this.actor.items;
 
     const equippedArmor = items.filter(i => i.type === "armor" && i.system.equipped);
@@ -164,37 +191,70 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
 
     const ammoItems = items.filter(i => i.type === "ammunition");
 
-    const equippedWeapons = items
-      .filter(i => i.type === "weapon" && i.system.equipped)
-      .map(w => {
-        const isRanged = w.system.weaponType === "ranged";
-        const matchingAmmo = isRanged
-          ? ammoItems
-              .filter(a => a.system.caliber && a.system.caliber === w.system.caliber)
-              .map(a => ({ id: a.id, name: a.name, quantity: a.system.quantity }))
-          : [];
+    const equippedMelee = await Promise.all(
+      items.filter(i => i.type === "meleeWeapon" && i.system.equipped).map(async w => ({
+        id: w.id,
+        name: w.name,
+        img: w.img,
+        skillLabel: SKILL_LABELS[w.system.skill] ?? w.system.skill,
+        armorPiercing: w.system.armorPiercing,
+        woundSlots: await Promise.all(
+          [w.system.wound1, w.system.wound2, w.system.wound3].map(resolveWoundSlot)
+        )
+      }))
+    );
+
+    const equippedRanged = await Promise.all(
+      items.filter(i => i.type === "rangedWeapon" && i.system.equipped).map(async w => {
+        const matchingAmmo = ammoItems
+          .filter(a => a.system.caliber === w.system.caliber)
+          .map(a => ({
+            id: a.id,
+            name: a.name,
+            quantity: a.system.quantity,
+            selected: a.id === w.system.ammunition
+          }));
         return {
           id: w.id,
           name: w.name,
           img: w.img,
-          weaponType: w.system.weaponType,
-          damage: w.system.damage,
-          damageType: w.system.damageType,
+          skillLabel: SKILL_LABELS[w.system.skill] ?? w.system.skill,
           armorPiercing: w.system.armorPiercing,
+          wound: await resolveWoundSlot(w.system.wound),
+          reliability: w.system.reliability,
+          rof1: w.system.rof1,
+          rof2: w.system.rof2,
+          rof3: w.system.rof3,
+          caliberLabel: CALIBER_LABELS[w.system.caliber] ?? w.system.caliber,
           clipValue: w.system.clip?.value ?? 0,
           clipMax: w.system.clip?.max ?? 0,
-          jammed: w.system.jammed,
-          matchingAmmo,
-          selectedAmmo: w.getFlag("deeprock", "selectedAmmo") ?? ""
+          matchingAmmo
         };
-      });
+      })
+    );
+
+    const equippedThrown = await Promise.all(
+      items.filter(i => i.type === "thrownWeapon" && i.system.equipped).map(async w => ({
+        id: w.id,
+        name: w.name,
+        img: w.img,
+        armorPiercing: w.system.armorPiercing,
+        woundDirect: await resolveWoundSlot(w.system.woundDirect),
+        woundArea: await resolveWoundSlot(w.system.woundArea),
+        areaRange: w.system.areaRange,
+        shrapnel: w.system.shrapnel,
+        reliability: w.system.reliability
+      }))
+    );
 
     context.combat = {
       baseArmor,
       armorBonus,
       totalArmor: baseArmor + armorBonus,
       equippedArmorNames: equippedArmor.map(a => a.name),
-      equippedWeapons
+      equippedMelee,
+      equippedRanged,
+      equippedThrown
     };
   }
 
@@ -241,14 +301,13 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
       });
     });
 
-    // Ammo selection per equipped ranged weapon: stored as a flag since it
-    // is a UI convenience link between two Items, not part of either
-    // Item's data model.
+    // Ammo selection per equipped ranged weapon: an embedded Item field,
+    // so it must be written manually (same reason as clip-current above).
     this.element.querySelectorAll(".ammo-select").forEach(select => {
       select.addEventListener("change", async () => {
         const item = this.actor.items.get(select.dataset.itemId);
         if (!item) return;
-        await item.setFlag("deeprock", "selectedAmmo", select.value || null);
+        await item.update({ "system.ammunition": select.value });
       });
     });
   }
@@ -299,6 +358,14 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
     const delta = Number(target.dataset.delta) || 0;
     const next = Math.max(0, (item.system.quantity ?? 0) + delta);
     await item.update({ "system.quantity": next });
+  }
+
+  static async #onItemAdjustStage(event, target) {
+    const item = this.actor.items.get(target.dataset.itemId);
+    if (!item) return;
+    const delta = Number(target.dataset.delta) || 0;
+    const next = Math.max(1, Math.min(4, (item.system.stage ?? 1) + delta));
+    await item.update({ "system.stage": next });
   }
 
   static async #onRollSkill(event, target) {

@@ -28,7 +28,8 @@ export default class EnergySourceSheet extends HandlebarsApplicationMixin(ItemSh
     context.system = this.item.system;
     context.energyTypes = ENERGY_TYPES.map(key => ({
       key,
-      label: key.charAt(0).toUpperCase() + key.slice(1)
+      label: key.charAt(0).toUpperCase() + key.slice(1),
+      selected: this.item.system.type === key
     }));
     return context;
   }

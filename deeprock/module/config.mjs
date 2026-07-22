@@ -98,3 +98,77 @@ export function totalPenaltyTierIndex(totalPenalty) {
 export function clampTierIndex(index) {
   return Math.max(0, Math.min(DIFFICULTY_TIERS.length - 1, index));
 }
+
+/**
+ * Ammunition calibers. Single source of truth shared by the Ammunition item
+ * sheet/data model now, and the Weapon item sheet/data model later - a
+ * weapon's caliber and an ammo's caliber need to be drawn from the exact
+ * same key set for the Combat tab's ammo-matching to work.
+ */
+export const CALIBERS = [
+  { key: "lightPistol", label: "Light Pistol" },
+  { key: "mediumPistol", label: "Medium Pistol" },
+  { key: "heavyPistol", label: "Heavy Pistol" },
+  { key: "superHeavyPistol", label: "Super Heavy Pistol" },
+  { key: "mediumShotgun", label: "Medium Shotgun" },
+  { key: "heavyShotgun", label: "Heavy Shotgun" },
+  { key: "lightRifle", label: "Light Rifle" },
+  { key: "mediumRifle", label: "Medium Rifle" },
+  { key: "heavyRifle", label: "Heavy Rifle" },
+  { key: "superHeavyRifle", label: "Super Heavy Rifle" },
+  { key: "arrow", label: "Arrow" },
+  { key: "bolt", label: "Bolt" },
+  { key: "harpoon", label: "Harpoon" },
+  { key: "grenadeProjectile", label: "Grenade Projectile" },
+  { key: "powerCell", label: "Power Cell" }
+];
+
+export const CALIBER_KEYS = CALIBERS.map(c => c.key);
+
+/** Flat lookup of caliber key -> display label. */
+export const CALIBER_LABELS = CALIBERS.reduce((map, c) => {
+  map[c.key] = c.label;
+  return map;
+}, {});
+
+/** Wound types. Single source of truth for the Wound item sheet and the
+ *  Conditions tab's Wound display. */
+export const WOUND_TYPES = [
+  { key: "gunshot", label: "Gunshot" },
+  { key: "laceration", label: "Laceration" },
+  { key: "bluntForceTrauma", label: "Blunt Force Trauma" },
+  { key: "bloodloss", label: "Bloodloss" },
+  { key: "burn", label: "Burn" },
+  { key: "organDamage", label: "Organ Damage" }
+];
+
+export const WOUND_TYPE_KEYS = WOUND_TYPES.map(t => t.key);
+
+/** Flat lookup of wound type key -> display label. */
+export const WOUND_TYPE_LABELS = WOUND_TYPES.reduce((map, t) => {
+  map[t.key] = t.label;
+  return map;
+}, {});
+
+/** Skills a Melee weapon can be governed by. */
+export const MELEE_WEAPON_SKILLS = ["meleeWeapons", "brawling"];
+
+/** Skills a Ranged weapon can be governed by. */
+export const RANGED_WEAPON_SKILLS = ["pistols", "rifles", "heavyGuns", "marksmanship"];
+
+/** Resource types. Single source of truth for the Resource item sheet and
+ *  the Inventory tab's Resource display. */
+export const RESOURCE_TYPES = [
+  { key: "plant", label: "Plant" },
+  { key: "mineral", label: "Mineral" },
+  { key: "chemical", label: "Chemical" },
+  { key: "monsterPart", label: "Monster Part" }
+];
+
+export const RESOURCE_TYPE_KEYS = RESOURCE_TYPES.map(t => t.key);
+
+/** Flat lookup of resource type key -> display label. */
+export const RESOURCE_TYPE_LABELS = RESOURCE_TYPES.reduce((map, t) => {
+  map[t.key] = t.label;
+  return map;
+}, {});

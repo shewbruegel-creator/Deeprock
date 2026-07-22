@@ -14,34 +14,82 @@
   </section>
 
   <section class="equipped-weapons">
-    <h3>{{localize "DEEPROCK.EquippedWeapons"}}</h3>
-    {{#each combat.equippedWeapons as |weapon|}}
+    <h3>{{localize "DEEPROCK.MeleeWeapons"}}</h3>
+    {{#each combat.equippedMelee as |weapon|}}
     <div class="weapon-card" data-item-id="{{weapon.id}}">
       <div class="weapon-card-header">
         <img class="item-img" src="{{weapon.img}}">
         <span class="item-name">{{weapon.name}}</span>
-        {{#if weapon.jammed}}<span class="jammed-tag">{{localize "DEEPROCK.Jammed"}}</span>{{/if}}
+        <span class="item-detail">{{weapon.skillLabel}}</span>
       </div>
       <div class="weapon-card-body">
-        <span class="item-detail">{{localize "DEEPROCK.Damage"}}: <span class="value-box damage-box">{{weapon.damage}}</span> ({{weapon.damageType}})</span>
         <span class="item-detail">{{localize "DEEPROCK.ArmorPiercing"}}: {{weapon.armorPiercing}}</span>
+        <div class="item-detail wound-refs">
+          {{localize "DEEPROCK.Damage"}}:
+          {{#each weapon.woundSlots as |slot index|}}
+          {{#if index}}<span class="wound-ref-sep">/</span>{{/if}}
+          <span class="wound-ref">{{#if slot}}{{slot.name}} ({{slot.penalty}}){{else}}&mdash;{{/if}}</span>
+          {{/each}}
+        </div>
+      </div>
+    </div>
+    {{else}}
+    <p class="item-empty">{{localize "DEEPROCK.NoWeaponsEquipped"}}</p>
+    {{/each}}
+  </section>
+
+  <section class="equipped-weapons">
+    <h3>{{localize "DEEPROCK.RangedWeapons"}}</h3>
+    {{#each combat.equippedRanged as |weapon|}}
+    <div class="weapon-card" data-item-id="{{weapon.id}}">
+      <div class="weapon-card-header">
+        <img class="item-img" src="{{weapon.img}}">
+        <span class="item-name">{{weapon.name}}</span>
+        <span class="item-detail">{{weapon.skillLabel}}</span>
+      </div>
+      <div class="weapon-card-body">
+        <span class="item-detail">{{localize "DEEPROCK.ArmorPiercing"}}: {{weapon.armorPiercing}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.Damage"}}: {{#if weapon.wound}}{{weapon.wound.name}} ({{weapon.wound.penalty}}){{else}}&mdash;{{/if}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.Reliability"}}: {{weapon.reliability}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.RateOfFire"}}: {{weapon.rof1}}/{{weapon.rof2}}/{{weapon.rof3}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.Caliber"}}: {{weapon.caliberLabel}}</span>
         <label class="clip-field">
           {{localize "DEEPROCK.Clip"}}:
           <input type="number" class="value-box clip-current" data-item-id="{{weapon.id}}" value="{{weapon.clipValue}}" min="0" max="{{weapon.clipMax}}">
           <span class="clip-sep">/</span>
           <span class="clip-max">{{weapon.clipMax}}</span>
         </label>
-        {{#if (eq weapon.weaponType "ranged")}}
         <label class="ammo-field">
           {{localize "DEEPROCK.Ammo"}}:
           <select class="ammo-select" data-item-id="{{weapon.id}}">
             <option value="">&mdash;</option>
             {{#each weapon.matchingAmmo as |ammo|}}
-            <option value="{{ammo.id}}" {{#if (eq weapon.selectedAmmo ammo.id)}}selected{{/if}}>{{ammo.name}} ({{ammo.quantity}})</option>
+            <option value="{{ammo.id}}" {{#if ammo.selected}}selected{{/if}}>{{ammo.name}} ({{ammo.quantity}})</option>
             {{/each}}
           </select>
         </label>
-        {{/if}}
+      </div>
+    </div>
+    {{else}}
+    <p class="item-empty">{{localize "DEEPROCK.NoWeaponsEquipped"}}</p>
+    {{/each}}
+  </section>
+
+  <section class="equipped-weapons">
+    <h3>{{localize "DEEPROCK.ThrownWeapons"}}</h3>
+    {{#each combat.equippedThrown as |weapon|}}
+    <div class="weapon-card" data-item-id="{{weapon.id}}">
+      <div class="weapon-card-header">
+        <img class="item-img" src="{{weapon.img}}">
+        <span class="item-name">{{weapon.name}}</span>
+        {{#if weapon.shrapnel}}<span class="jammed-tag">{{localize "DEEPROCK.Shrapnel"}}</span>{{/if}}
+      </div>
+      <div class="weapon-card-body">
+        <span class="item-detail">{{localize "DEEPROCK.ArmorPiercing"}}: {{weapon.armorPiercing}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.DirectDamage"}}: {{#if weapon.woundDirect}}{{weapon.woundDirect.name}} ({{weapon.woundDirect.penalty}}){{else}}&mdash;{{/if}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.AreaDamage"}}: {{#if weapon.woundArea}}{{weapon.woundArea.name}} ({{weapon.woundArea.penalty}}){{else}}&mdash;{{/if}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.AreaRange"}}: {{weapon.areaRange}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.Reliability"}}: {{weapon.reliability}}</span>
       </div>
     </div>
     {{else}}

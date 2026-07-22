@@ -1,46 +1,48 @@
-<header class="sheet-header">
-  <img class="item-portrait" src="{{item.img}}" data-action="editImage" data-edit="img" alt="{{item.name}}">
-  <input class="item-name" type="text" name="name" value="{{item.name}}">
-</header>
+<div class="energy-source-sheet">
+  <header class="sheet-header">
+    <img class="item-portrait" src="{{item.img}}" data-action="editImage" data-edit="img" alt="{{item.name}}">
+    <input class="item-name" type="text" name="name" value="{{item.name}}">
+  </header>
 
-<div class="item-body">
+  <div class="item-body">
 
-  <div class="form-row">
-    <label>{{localize "DEEPROCK.Capacity"}}</label>
-    <div class="paired-fields">
-      <input type="number" class="value-box" name="system.capacity.value" value="{{system.capacity.value}}" min="0">
-      <span class="pair-sep">/</span>
-      <input type="number" class="value-box" name="system.capacity.max" value="{{system.capacity.max}}" min="0">
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Capacity"}}</label>
+      <div class="paired-fields">
+        <input type="number" class="value-box" name="system.capacity.value" value="{{system.capacity.value}}" min="0">
+        <span class="pair-sep">/</span>
+        <input type="number" class="value-box" name="system.capacity.max" value="{{system.capacity.max}}" min="0">
+      </div>
     </div>
-  </div>
 
-  <div class="form-row">
-    <label>{{localize "DEEPROCK.EnergyType"}}</label>
-    <select name="system.type">
-      {{#each energyTypes as |t|}}
-      <option value="{{t.key}}" {{#if (eq system.type t.key)}}selected{{/if}}>{{t.label}}</option>
-      {{/each}}
-    </select>
-  </div>
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.EnergyType"}}</label>
+      <select name="system.type">
+        {{#each energyTypes as |t|}}
+        <option value="{{t.key}}" {{#if t.selected}}selected{{/if}}>{{t.label}}</option>
+        {{/each}}
+      </select>
+    </div>
 
-  <div class="form-row">
-    <label>{{localize "DEEPROCK.Quantity"}}</label>
-    <input type="number" class="value-box" name="system.quantity" value="{{system.quantity}}" min="1" max="200">
-  </div>
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Quantity"}}</label>
+      <input type="number" class="value-box" name="system.quantity" value="{{system.quantity}}" min="1" max="200">
+    </div>
 
-  <div class="form-row">
-    <label>{{localize "DEEPROCK.Complexity"}}</label>
-    <input type="number" class="value-box" name="system.complexity" value="{{system.complexity}}" min="1" max="200">
-  </div>
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Complexity"}}</label>
+      <input type="number" class="value-box" name="system.complexity" value="{{system.complexity}}" min="1" max="200">
+    </div>
 
-  <div class="form-row">
-    <label>{{localize "DEEPROCK.Rarity"}}</label>
-    <input type="number" class="value-box" name="system.rarity" value="{{system.rarity}}" min="1" max="200">
-  </div>
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Rarity"}}</label>
+      <input type="number" class="value-box" name="system.rarity" value="{{system.rarity}}" min="1" max="200">
+    </div>
 
-  <div class="form-row description-row">
-    <label>{{localize "DEEPROCK.Description"}}</label>
-    <textarea name="system.description" rows="5">{{system.description}}</textarea>
-  </div>
+    <div class="form-row description-row">
+      <label>{{localize "DEEPROCK.Description"}}</label>
+      <textarea name="system.description" rows="5">{{system.description}}</textarea>
+    </div>
 
+  </div>
 </div>

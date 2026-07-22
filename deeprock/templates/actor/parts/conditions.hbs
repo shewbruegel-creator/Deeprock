@@ -22,8 +22,10 @@
       <li class="item-row" data-item-id="{{wound.id}}">
         <img class="item-img" src="{{wound.img}}">
         <span class="item-name">{{wound.name}}</span>
+        <span class="item-detail">{{wound.typeLabel}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.Damage"}}: {{wound.damage}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.Shock"}}: {{wound.shock}}</span>
         <span class="item-detail">{{localize "DEEPROCK.Penalty"}}: {{wound.penalty}}</span>
-        <span class="item-detail">{{wound.damageType}}</span>
         <a class="item-control" data-action="itemEdit" data-item-id="{{wound.id}}"><i class="fas fa-edit"></i></a>
         <a class="item-control" data-action="itemDelete" data-item-id="{{wound.id}}"><i class="fas fa-trash"></i></a>
       </li>
@@ -37,11 +39,16 @@
     <h3>{{localize "DEEPROCK.Illnesses"}}</h3>
     <ol class="item-list">
       {{#each illnesses as |illness|}}
-      <li class="item-row" data-item-id="{{illness.id}}">
+      <li class="item-row illness-row" data-item-id="{{illness.id}}">
         <img class="item-img" src="{{illness.img}}">
         <span class="item-name">{{illness.name}}</span>
-        <span class="item-detail">{{localize "DEEPROCK.Stage"}}: {{illness.stageValue}}/{{illness.stageMax}}</span>
+        <span class="stage-stepper-inline">
+          <button type="button" class="tracker-btn" data-action="itemAdjustStage" data-item-id="{{illness.id}}" data-delta="-1">&minus;</button>
+          <span class="item-detail">{{localize "DEEPROCK.Stage"}}: {{illness.stage}}/4</span>
+          <button type="button" class="tracker-btn" data-action="itemAdjustStage" data-item-id="{{illness.id}}" data-delta="1">+</button>
+        </span>
         <span class="item-detail">{{localize "DEEPROCK.Penalty"}}: {{illness.penalty}}</span>
+        {{#if illness.description}}<span class="item-detail illness-description">{{illness.description}}</span>{{/if}}
         <a class="item-control" data-action="itemEdit" data-item-id="{{illness.id}}"><i class="fas fa-edit"></i></a>
         <a class="item-control" data-action="itemDelete" data-item-id="{{illness.id}}"><i class="fas fa-trash"></i></a>
       </li>

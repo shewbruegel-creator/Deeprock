@@ -16,6 +16,15 @@
   font-family: var(--dr-font);
 }
 
+/* Force a flex-column layout on the window body regardless of core
+   defaults, so the header/tab-nav stay fixed and only the active tab's
+   content area scrolls when it's taller than the window. */
+.deeprock.sheet .window-content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
 .deeprock input,
 .deeprock select,
 .deeprock button {
@@ -45,6 +54,7 @@
   padding: 0.5em;
   background: var(--dr-panel);
   border-bottom: 2px solid var(--dr-accent);
+  flex-shrink: 0;
 }
 
 .deeprock .portrait {
@@ -76,6 +86,7 @@
   display: flex;
   background: var(--dr-panel);
   border-bottom: 1px solid var(--dr-border);
+  flex-shrink: 0;
 }
 
 .deeprock .sheet-tabs .item {
@@ -103,7 +114,11 @@
 }
 
 .deeprock .tab.active {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 /* ---------- Attributes / Skills ---------- */
@@ -464,14 +479,14 @@
 
 /* ---------- Chat card: skill test result ---------- */
 
-.deeprock-chat.skill-test {
+.deeprock-chat.roll-card {
   font-family: "Signika", sans-serif;
   border: 1px solid #4a443a;
   border-radius: 4px;
   overflow: hidden;
 }
 
-.deeprock-chat.skill-test .chat-header {
+.deeprock-chat.roll-card .chat-header {
   display: flex;
   align-items: baseline;
   gap: 0.4em;
@@ -480,19 +495,19 @@
   color: #e69955;
 }
 
-.deeprock-chat.skill-test .chat-sub {
+.deeprock-chat.roll-card .chat-sub {
   font-size: 0.8em;
   color: #a89d89;
 }
 
-.deeprock-chat.skill-test .chat-dice {
+.deeprock-chat.roll-card .chat-dice {
   display: flex;
   gap: 0.4em;
   padding: 0.4em 0.5em;
   background: #1b1a17;
 }
 
-.deeprock-chat.skill-test .die {
+.deeprock-chat.roll-card .die {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -505,29 +520,29 @@
   background: #2c2a25;
 }
 
-.deeprock-chat.skill-test .die.golden {
+.deeprock-chat.roll-card .die.golden {
   border-color: #c77b3a;
   color: #e69955;
 }
 
-.deeprock-chat.skill-test .die.reduced small {
+.deeprock-chat.roll-card .die.reduced small {
   font-weight: 400;
   color: #a89d89;
   text-decoration: line-through;
 }
 
-.deeprock-chat.skill-test .chat-details {
+.deeprock-chat.roll-card .chat-details {
   padding: 0.3em 0.5em;
   font-size: 0.85em;
   color: #ded6c5;
 }
 
-.deeprock-chat.skill-test .chat-note {
+.deeprock-chat.roll-card .chat-note {
   font-style: italic;
   color: #a89d89;
 }
 
-.deeprock-chat.skill-test .chat-result {
+.deeprock-chat.roll-card .chat-result {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -536,12 +551,12 @@
   text-transform: uppercase;
 }
 
-.deeprock-chat.skill-test.success .chat-result {
+.deeprock-chat.roll-card.success .chat-result {
   background: #5a8f6a;
   color: #fff;
 }
 
-.deeprock-chat.skill-test.failure .chat-result {
+.deeprock-chat.roll-card.failure .chat-result {
   background: #a53f3f;
   color: #fff;
 }
@@ -555,6 +570,7 @@
   padding: 0.5em;
   background: var(--dr-panel);
   border-bottom: 2px solid var(--dr-accent);
+  flex-shrink: 0;
 }
 
 .deeprock.item .item-portrait {
@@ -580,11 +596,25 @@
   border-bottom-color: var(--dr-accent);
 }
 
+/* Item sheets render a single PART whose root div is the only direct
+   child of window-content. That wrapper needs to flex-grow to fill the
+   space below the header, and item-body (inside it) is what actually
+   scrolls - mirrors the .tab.active fix for the actor sheet above. */
+.deeprock.item .window-content > div {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
 .deeprock.item .item-body {
   padding: 0.75em;
   display: flex;
   flex-direction: column;
   gap: 0.6em;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .deeprock.item .form-row {
@@ -625,4 +655,245 @@
 .deeprock.item .description-row textarea {
   width: 100%;
   resize: vertical;
+}
+
+/* ---------- Item sheet: derived (read-only) values ---------- */
+
+.deeprock.item .derived-value {
+  min-width: 2.6em;
+  text-align: center;
+  padding: 0.15em 0.3em;
+  background: var(--dr-panel-alt);
+  border: 1px solid var(--dr-border);
+  border-radius: 3px;
+  font-weight: 700;
+  color: var(--dr-accent-bright);
+}
+
+/* ---------- Item sheet: equipped toggle in header ---------- */
+
+.deeprock.item .equipped-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: 0.8em;
+  color: var(--dr-text-dim);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- Item sheet: wound drop slots ---------- */
+
+.deeprock.item .wound-slots-row {
+  align-items: flex-start;
+}
+
+.deeprock.item .wound-slots {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+}
+
+.deeprock.item .wound-slot-sep {
+  color: var(--dr-text-dim);
+  font-weight: 700;
+}
+
+.deeprock.item .wound-slot {
+  flex: 1 1 120px;
+  min-height: 2.4em;
+  padding: 0.3em 0.5em;
+  background: var(--dr-panel-alt);
+  border: 1px dashed var(--dr-border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.deeprock.item .wound-slot-empty {
+  color: var(--dr-text-dim);
+  font-style: italic;
+  font-size: 0.8em;
+}
+
+.deeprock.item .wound-slot-filled {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  position: relative;
+}
+
+.deeprock.item .wound-slot-name {
+  font-weight: 700;
+  font-size: 0.85em;
+  padding-right: 1.2em;
+}
+
+.deeprock.item .wound-slot-detail {
+  font-size: 0.75em;
+  color: var(--dr-text-dim);
+}
+
+.deeprock.item .wound-slot-clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: none;
+  border: none;
+  color: var(--dr-text-dim);
+  cursor: pointer;
+  font-size: 1em;
+  line-height: 1;
+  padding: 0;
+}
+
+.deeprock.item .wound-slot-clear:hover {
+  color: var(--dr-danger);
+}
+
+/* ---------- Item sheet: fixed (non-editable) skill display ---------- */
+
+.deeprock.item .fixed-skill {
+  color: var(--dr-text-dim);
+}
+
+/* ---------- Item sheet: Rate of Fire fields ---------- */
+
+.deeprock.item .rof-fields {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+.deeprock.item .rof-sep {
+  color: var(--dr-text-dim);
+}
+
+.deeprock.item .ammo-no-actor {
+  font-size: 0.8em;
+  font-style: italic;
+  color: var(--dr-text-dim);
+}
+
+/* ---------- Combat tab: wound references on equipped weapon cards ---------- */
+
+.deeprock .wound-refs {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  flex-wrap: wrap;
+}
+
+.deeprock .wound-ref-sep {
+  color: var(--dr-text-dim);
+  font-weight: 700;
+}
+
+.deeprock .wound-ref {
+  font-weight: 600;
+}
+
+/* ---------- Item sheet: Illness stage stepper & stage rows ---------- */
+
+.deeprock.item .stage-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.4em 0.6em;
+  margin-bottom: 0.6em;
+  background: var(--dr-panel);
+  border: 1px solid var(--dr-border);
+  border-radius: 4px;
+}
+
+.deeprock.item .stage-stepper-label {
+  font-weight: 700;
+  color: var(--dr-accent-bright);
+  text-transform: uppercase;
+  font-size: 0.85em;
+}
+
+.deeprock.item .stage-stepper-value {
+  min-width: 2.6em;
+  text-align: center;
+  font-weight: 700;
+}
+
+.deeprock.item .current-penalty {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: 0.85em;
+}
+
+.deeprock.item .stage-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.deeprock.item .stage-row {
+  padding: 0.4em 0.6em;
+  background: var(--dr-panel-alt);
+  border: 1px solid var(--dr-border);
+  border-radius: 4px;
+}
+
+.deeprock.item .stage-row.current {
+  border-color: var(--dr-accent);
+  background: color-mix(in srgb, var(--dr-panel-alt) 80%, var(--dr-accent) 20%);
+}
+
+.deeprock.item .stage-row-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 0.3em;
+}
+
+.deeprock.item .stage-row-label {
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+.deeprock.item .stage-current-tag {
+  font-size: 0.7em;
+  text-transform: uppercase;
+  color: var(--dr-accent-bright);
+  border: 1px solid var(--dr-accent);
+  border-radius: 3px;
+  padding: 0.05em 0.4em;
+}
+
+.deeprock.item .stage-row textarea {
+  width: 100%;
+  resize: vertical;
+  margin-bottom: 0.3em;
+}
+
+.deeprock.item .stage-penalty-field {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 0.8em;
+  color: var(--dr-text-dim);
+}
+
+/* ---------- Conditions tab: illness stage stepper + inline description ---------- */
+
+.deeprock .stage-stepper-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+.deeprock .illness-description {
+  font-style: italic;
+  flex-basis: 100%;
 }

@@ -1,14 +1,57 @@
 <div class="tab inventory {{tab.cssClass}}" data-group="primary" data-tab="inventory">
 
   <section class="inventory-section">
-    <h3>{{localize "DEEPROCK.Weapons"}}</h3>
+    <h3>{{localize "DEEPROCK.MeleeWeapons"}}</h3>
     <ol class="item-list">
-      {{#each inventory.weapon as |item|}}
+      {{#each inventory.meleeWeapon as |item|}}
       <li class="item-row" data-item-id="{{item.id}}">
         <img class="item-img" src="{{item.img}}">
         <span class="item-name">{{item.name}}</span>
-        <span class="item-detail">{{item.system.category}}</span>
-        <span class="item-detail">{{item.system.damage}} ({{item.system.damageType}})</span>
+        <span class="item-detail">{{item.skillLabel}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.ArmorPiercing"}}: {{item.system.armorPiercing}}</span>
+        <button type="button" class="equip-btn {{#if item.system.equipped}}equipped{{/if}}" data-action="itemEquip" data-item-id="{{item.id}}">
+          {{#if item.system.equipped}}{{localize "DEEPROCK.Equipped"}}{{else}}{{localize "DEEPROCK.Unequipped"}}{{/if}}
+        </button>
+        <a class="item-control" data-action="itemEdit" data-item-id="{{item.id}}"><i class="fas fa-edit"></i></a>
+        <a class="item-control" data-action="itemDelete" data-item-id="{{item.id}}"><i class="fas fa-trash"></i></a>
+      </li>
+      {{else}}
+      <li class="item-empty">{{localize "DEEPROCK.NoItems"}}</li>
+      {{/each}}
+    </ol>
+  </section>
+
+  <section class="inventory-section">
+    <h3>{{localize "DEEPROCK.RangedWeapons"}}</h3>
+    <ol class="item-list">
+      {{#each inventory.rangedWeapon as |item|}}
+      <li class="item-row" data-item-id="{{item.id}}">
+        <img class="item-img" src="{{item.img}}">
+        <span class="item-name">{{item.name}}</span>
+        <span class="item-detail">{{item.skillLabel}}</span>
+        <span class="item-detail">{{item.caliberLabel}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.Clip"}}: {{item.system.clip.value}}/{{item.system.clip.max}}</span>
+        <button type="button" class="equip-btn {{#if item.system.equipped}}equipped{{/if}}" data-action="itemEquip" data-item-id="{{item.id}}">
+          {{#if item.system.equipped}}{{localize "DEEPROCK.Equipped"}}{{else}}{{localize "DEEPROCK.Unequipped"}}{{/if}}
+        </button>
+        <a class="item-control" data-action="itemEdit" data-item-id="{{item.id}}"><i class="fas fa-edit"></i></a>
+        <a class="item-control" data-action="itemDelete" data-item-id="{{item.id}}"><i class="fas fa-trash"></i></a>
+      </li>
+      {{else}}
+      <li class="item-empty">{{localize "DEEPROCK.NoItems"}}</li>
+      {{/each}}
+    </ol>
+  </section>
+
+  <section class="inventory-section">
+    <h3>{{localize "DEEPROCK.ThrownWeapons"}}</h3>
+    <ol class="item-list">
+      {{#each inventory.thrownWeapon as |item|}}
+      <li class="item-row" data-item-id="{{item.id}}">
+        <img class="item-img" src="{{item.img}}">
+        <span class="item-name">{{item.name}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.ArmorPiercing"}}: {{item.system.armorPiercing}}</span>
+        {{#if item.system.shrapnel}}<span class="item-detail">{{localize "DEEPROCK.Shrapnel"}}</span>{{/if}}
         <button type="button" class="equip-btn {{#if item.system.equipped}}equipped{{/if}}" data-action="itemEquip" data-item-id="{{item.id}}">
           {{#if item.system.equipped}}{{localize "DEEPROCK.Equipped"}}{{else}}{{localize "DEEPROCK.Unequipped"}}{{/if}}
         </button>
@@ -28,7 +71,7 @@
       <li class="item-row" data-item-id="{{item.id}}">
         <img class="item-img" src="{{item.img}}">
         <span class="item-name">{{item.name}}</span>
-        <span class="item-detail">{{localize "DEEPROCK.Caliber"}}: {{item.system.caliber}}</span>
+        <span class="item-detail">{{localize "DEEPROCK.Caliber"}}: {{item.caliberLabel}}</span>
         <span class="qty-field">
           <button type="button" class="tracker-btn" data-action="itemAdjustQuantity" data-item-id="{{item.id}}" data-delta="-1">&minus;</button>
           <span class="tracker-value">{{item.system.quantity}}</span>
@@ -129,7 +172,7 @@
       <li class="item-row" data-item-id="{{item.id}}">
         <img class="item-img" src="{{item.img}}">
         <span class="item-name">{{item.name}}</span>
-        <span class="item-detail">{{item.system.type}}</span>
+        <span class="item-detail">{{item.resourceTypeLabel}}</span>
         <span class="qty-field">
           <button type="button" class="tracker-btn" data-action="itemAdjustQuantity" data-item-id="{{item.id}}" data-delta="-1">&minus;</button>
           <span class="tracker-value">{{item.system.quantity}}</span>

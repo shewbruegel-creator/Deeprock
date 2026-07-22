@@ -1,0 +1,49 @@
+<div class="ammunition-sheet">
+  <header class="sheet-header">
+    <img class="item-portrait" src="{{item.img}}" data-action="editImage" data-edit="img" alt="{{item.name}}">
+    <input class="item-name" type="text" name="name" value="{{item.name}}">
+  </header>
+
+  <div class="item-body">
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Caliber"}}</label>
+      <select name="system.caliber">
+        {{#each calibers as |c|}}
+        <option value="{{c.key}}" {{#if c.selected}}selected{{/if}}>{{c.label}}</option>
+        {{/each}}
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Quantity"}}</label>
+      <input type="number" class="value-box" name="system.quantity" value="{{system.quantity}}" min="1" max="200">
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Complexity"}}</label>
+      <input type="number" class="value-box" name="system.complexity" value="{{system.complexity}}" min="1" max="200">
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Rarity"}}</label>
+      <input type="number" class="value-box" name="system.rarity" value="{{system.rarity}}" min="1" max="200">
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.ArmorPiercingModifier"}}</label>
+      <input type="number" class="value-box" name="system.armorPiercingModifier" value="{{system.armorPiercingModifier}}">
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.DamageModifier"}}</label>
+      <input type="number" class="value-box" name="system.damageModifier" value="{{system.damageModifier}}">
+    </div>
+
+    <div class="form-row description-row">
+      <label>{{localize "DEEPROCK.Description"}}</label>
+      <textarea name="system.description" rows="5">{{system.description}}</textarea>
+    </div>
+
+  </div>
+</div>

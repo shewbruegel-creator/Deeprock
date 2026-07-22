@@ -14,7 +14,7 @@ import {
  * (Fatigue and Taint are NOT part of this sum - that's a separate figure
  * used elsewhere on the sheet.)
  */
-function computeTotalPenalty(actor, difficultyPenalty) {
+export function computeTotalPenalty(actor, difficultyPenalty) {
   let total = 0;
 
   for (const wound of actor.items.filter(i => i.type === "wound")) {
@@ -22,8 +22,7 @@ function computeTotalPenalty(actor, difficultyPenalty) {
   }
 
   for (const illness of actor.items.filter(i => i.type === "illness")) {
-    const stageValue = illness.system.stage?.value ?? 0;
-    total += illness.system.penalties?.[stageValue - 1] ?? 0;
+    total += illness.system.penalty ?? 0;
   }
 
   total += actor.system.visibility?.value ?? 0;

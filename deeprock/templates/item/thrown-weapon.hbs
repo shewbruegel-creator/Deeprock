@@ -1,0 +1,93 @@
+<div class="thrown-weapon-sheet">
+  <header class="sheet-header">
+    <img class="item-portrait" src="{{item.img}}" data-action="editImage" data-edit="img" alt="{{item.name}}">
+    <input class="item-name" type="text" name="name" value="{{item.name}}">
+    <label class="equipped-toggle">
+      <input type="checkbox" name="system.equipped" {{#if system.equipped}}checked{{/if}}>
+      {{localize "DEEPROCK.Equipped"}}
+    </label>
+  </header>
+
+  <div class="item-body">
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.GovernedBySkill"}}</label>
+      <span class="fixed-skill">{{localize "DEEPROCK.ThrownWeaponsSkill"}}</span>
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.ArmorPiercing"}}</label>
+      <input type="number" class="value-box" name="system.armorPiercing" value="{{system.armorPiercing}}">
+    </div>
+
+    <div class="form-row wound-slots-row">
+      <label>{{localize "DEEPROCK.DirectDamage"}}</label>
+      <div class="wound-slots">
+        <div class="wound-slot" data-wound-field="woundDirect">
+          {{#if woundDirect}}
+          <div class="wound-slot-filled">
+            <span class="wound-slot-name">{{woundDirect.name}}</span>
+            <span class="wound-slot-detail">{{woundDirect.typeLabel}} ({{localize "DEEPROCK.Penalty"}} {{woundDirect.penalty}})</span>
+            <button type="button" class="wound-slot-clear" data-action="clearWoundSlot" data-wound-field="woundDirect" title="{{localize 'DEEPROCK.ClearSlot'}}">&times;</button>
+          </div>
+          {{else}}
+          <span class="wound-slot-empty">{{localize "DEEPROCK.DropWoundHere"}}</span>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row wound-slots-row">
+      <label>{{localize "DEEPROCK.AreaDamage"}}</label>
+      <div class="wound-slots">
+        <div class="wound-slot" data-wound-field="woundArea">
+          {{#if woundArea}}
+          <div class="wound-slot-filled">
+            <span class="wound-slot-name">{{woundArea.name}}</span>
+            <span class="wound-slot-detail">{{woundArea.typeLabel}} ({{localize "DEEPROCK.Penalty"}} {{woundArea.penalty}})</span>
+            <button type="button" class="wound-slot-clear" data-action="clearWoundSlot" data-wound-field="woundArea" title="{{localize 'DEEPROCK.ClearSlot'}}">&times;</button>
+          </div>
+          {{else}}
+          <span class="wound-slot-empty">{{localize "DEEPROCK.DropWoundHere"}}</span>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.AreaRange"}}</label>
+      <input type="number" class="value-box" name="system.areaRange" value="{{system.areaRange}}" min="0">
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Shrapnel"}}</label>
+      <input type="checkbox" name="system.shrapnel" {{#if system.shrapnel}}checked{{/if}}>
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Reliability"}}</label>
+      <input type="number" class="value-box" name="system.reliability" value="{{system.reliability}}" min="1" max="20">
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Concealment"}}</label>
+      <input type="number" class="value-box" name="system.concealment" value="{{system.concealment}}" min="1" max="200">
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Complexity"}}</label>
+      <input type="number" class="value-box" name="system.complexity" value="{{system.complexity}}" min="1" max="200">
+    </div>
+
+    <div class="form-row">
+      <label>{{localize "DEEPROCK.Rarity"}}</label>
+      <input type="number" class="value-box" name="system.rarity" value="{{system.rarity}}" min="1" max="200">
+    </div>
+
+    <div class="form-row description-row">
+      <label>{{localize "DEEPROCK.Description"}}</label>
+      <textarea name="system.description" rows="4">{{system.description}}</textarea>
+    </div>
+
+  </div>
+</div>

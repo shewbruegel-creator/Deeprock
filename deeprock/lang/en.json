@@ -3,13 +3,28 @@
     "SheetLabel": {
       "Character": "Deeprock Character Sheet",
       "Vehicle": "Deeprock Vehicle Sheet",
-      "EnergySource": "Deeprock Energy Source Sheet"
+      "EnergySource": "Deeprock Energy Source Sheet",
+      "Ammunition": "Deeprock Ammunition Sheet",
+      "Wound": "Deeprock Wound Sheet",
+      "MeleeWeapon": "Deeprock Melee Weapon Sheet",
+      "RangedWeapon": "Deeprock Ranged Weapon Sheet",
+      "ThrownWeapon": "Deeprock Thrown Weapon Sheet",
+      "Resource": "Deeprock Resource Sheet",
+      "Illness": "Deeprock Illness Sheet"
     },
     "Name": "Name",
     "EnergyType": "Energy Type",
     "Complexity": "Complexity",
     "Rarity": "Rarity",
     "Description": "Description",
+    "ArmorPiercingModifier": "Armor Piercing Modifier",
+    "DamageModifier": "Damage Modifier",
+    "WoundType": "Wound Type",
+    "Shock": "Shock",
+    "ResourceType": "Resource Type",
+    "Irradiation": "Irradiation",
+    "Current": "Current",
+    "StageDescriptionPlaceholder": "What does this stage look like?",
 
     "Tabs": {
       "Attributes": "Attributes",
@@ -29,7 +44,9 @@
     "DropWoundsHere": "Drag Wound items here",
     "DropIllnessHere": "Drag Illness items here",
 
-    "Weapons": "Weapons",
+    "MeleeWeapons": "Melee Weapons",
+    "RangedWeapons": "Ranged Weapons",
+    "ThrownWeapons": "Thrown Weapons",
     "Ammunition": "Ammunition",
     "Consumables": "Consumables",
     "Armor": "Armor",
@@ -45,7 +62,6 @@
     "Capacity": "Capacity",
     "Damage": "Damage",
 
-    "EquippedWeapons": "Equipped Weapons",
     "Base": "Base",
     "Gear": "Gear",
     "Jammed": "Jammed",
@@ -53,6 +69,20 @@
     "Clip": "Clip",
     "Ammo": "Ammo",
     "NoWeaponsEquipped": "No weapons equipped",
+
+    "GovernedBySkill": "Governed by Skill",
+    "ThrownWeaponsSkill": "Thrown Weapons",
+    "ClearSlot": "Clear",
+    "DropWoundHere": "Drag a Wound item here",
+    "OnlyWoundItemsCanBeDropped": "Only Wound items can be dropped here.",
+    "DirectDamage": "Direct Damage",
+    "AreaDamage": "Area Damage",
+    "AreaRange": "Area Range",
+    "Shrapnel": "Shrapnel",
+    "RateOfFire": "RoF",
+    "Reliability": "Reliability",
+    "Concealment": "Concealment",
+    "NoActorForAmmo": "Add this weapon to a character's inventory to select ammunition.",
 
     "Perks": "Perks",
     "Prerequisites": "Prerequisites",
@@ -74,6 +104,13 @@
     "PerkSliderApplied": "Perk Slider applied: difficulty eased one step",
     "Success": "Success",
     "Failure": "Failure",
-    "SL": "SL"
+    "SL": "SL",
+
+    "RangedAttackDialogTitle": "{skill} Attack",
+    "AimActions": "Aim Actions",
+    "DifficultyModifierPrompt": "Difficulty Modifier for this shot (negative improves the odds, 0 if none):",
+    "SkillPointsCommitted": "Skill Points Committed",
+    "Hit": "Hit",
+    "Miss": "Miss"
   }
 }
