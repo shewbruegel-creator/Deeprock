@@ -3,6 +3,7 @@ const { ActorSheetV2 } = foundry.applications.sheets;
 
 import { ATTRIBUTE_GROUPS, CALIBER_LABELS, WOUND_TYPE_LABELS, SKILL_LABELS, RESOURCE_TYPE_LABELS } from "../../config.mjs";
 import { rollSkillTest } from "../../dice/skill-test.mjs";
+import { takeShot } from "../../dice/take-shot.mjs";
 import { resolveWoundSlot } from "../item/wound-drop-mixin.mjs";
 
 /** Item types that appear as their own section in the Inventory tab. */
@@ -24,7 +25,8 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
       adjustValue: this.#onAdjustValue,
       itemAdjustQuantity: this.#onItemAdjustQuantity,
       itemAdjustStage: this.#onItemAdjustStage,
-      rollSkill: this.#onRollSkill
+      rollSkill: this.#onRollSkill,
+      takeShot: this.#onTakeShot
     }
   };
 
@@ -228,6 +230,7 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
           caliberLabel: CALIBER_LABELS[w.system.caliber] ?? w.system.caliber,
           clipValue: w.system.clip?.value ?? 0,
           clipMax: w.system.clip?.max ?? 0,
+          canFire: (w.system.clip?.value ?? 0) > 0,
           matchingAmmo
         };
       })
@@ -340,7 +343,20 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
   static async #onItemEquip(event, target) {
     const item = this.actor.items.get(target.dataset.itemId);
     if (!item) return;
-    await item.update({ "system.equipped": !item.system.equipped });
+    const newEquipped = !item.system.equipped;
+
+    // Only one ranged weapon may be equipped at a time - unequip any
+    // other ranged weapon before equipping this one.
+    if (newEquipped && item.type === "rangedWeapon") {
+      const others = this.actor.items.filter(i =>
+        i.type === "rangedWeapon" && i.id !== item.id && i.system.equipped
+      );
+      for (const other of others) {
+        await other.update({ "system.equipped": false });
+      }
+    }
+
+    await item.update({ "system.equipped": newEquipped });
   }
 
   static async #onAdjustValue(event, target) {
@@ -370,5 +386,11 @@ export default class CharacterSheet extends HandlebarsApplicationMixin(ActorShee
 
   static async #onRollSkill(event, target) {
     await rollSkillTest(this.actor, target.dataset.skill);
+  }
+
+  static async #onTakeShot(event, target) {
+    const weapon = this.actor.items.get(target.dataset.itemId);
+    if (!weapon) return;
+    await takeShot(this.actor, weapon);
   }
 }

@@ -111,6 +111,11 @@
     "DifficultyModifierPrompt": "Difficulty Modifier for this shot (negative improves the odds, 0 if none):",
     "SkillPointsCommitted": "Skill Points Committed",
     "Hit": "Hit",
-    "Miss": "Miss"
+    "Miss": "Miss",
+
+    "TakeShot": "Take a Shot",
+    "TakeShotDialogTitle": "{weapon}: Take a Shot",
+    "ClipEmpty": "{weapon}'s clip is empty.",
+    "WeaponJammed": "Weapon Jammed"
   }
 }

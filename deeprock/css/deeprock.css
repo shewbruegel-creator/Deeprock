@@ -459,6 +459,34 @@
   text-align: center;
 }
 
+.deeprock .take-shot-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 0.4em;
+  padding: 0.35em 0.8em;
+  background: var(--dr-accent);
+  border-color: var(--dr-accent);
+  color: var(--dr-bg);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8em;
+  cursor: pointer;
+}
+
+.deeprock .take-shot-btn:hover:not(:disabled) {
+  background: var(--dr-accent-bright);
+  border-color: var(--dr-accent-bright);
+}
+
+.deeprock .take-shot-btn:disabled {
+  background: var(--dr-panel-alt);
+  border-color: var(--dr-border);
+  color: var(--dr-text-dim);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 /* ---------- Perks ---------- */
 
 .deeprock .perk-row {
@@ -559,6 +587,20 @@
 .deeprock-chat.roll-card.failure .chat-result {
   background: #a53f3f;
   color: #fff;
+}
+
+.deeprock-chat.roll-card.jammed .chat-result.jammed {
+  background: #6b5a2e;
+  color: #fff;
+}
+
+.deeprock-chat.roll-card .chat-shot-details {
+  padding: 0.3em 0.5em;
+  font-size: 0.85em;
+  color: #ded6c5;
+  background: #2c2a25;
+  border-top: 1px solid #4a443a;
+  border-bottom: 1px solid #4a443a;
 }
 
 /* ---------- Item sheet: Energy Source (shared base for future item sheets) ---------- */

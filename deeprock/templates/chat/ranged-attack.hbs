@@ -1,7 +1,8 @@
-<div class="deeprock-chat roll-card ranged-attack {{#if success}}success{{else}}failure{{/if}}">
+<div class="deeprock-chat roll-card ranged-attack {{#if jammed}}jammed{{else if success}}success{{else}}failure{{/if}}">
   <header class="chat-header">
-    <strong>{{skillLabel}}</strong>
-    <span class="chat-sub">({{attributeLabel}})</span>
+    {{#if weaponName}}<strong>{{weaponName}}</strong> <span class="chat-sub">({{skillLabel}})</span>
+    {{else}}<strong>{{skillLabel}}</strong> <span class="chat-sub">({{attributeLabel}})</span>
+    {{/if}}
   </header>
 
   <div class="chat-dice">
@@ -24,8 +25,33 @@
     {{#if perkSlider}}<div class="chat-note">{{localize "DEEPROCK.PerkSliderApplied"}}</div>{{/if}}
   </div>
 
+  {{#if jammed}}
+
+  <div class="chat-result jammed">
+    <span class="result-label">{{localize "DEEPROCK.WeaponJammed"}}</span>
+  </div>
+
+  {{else}}
+
+  {{#if weaponName}}
+  {{#if success}}
+  <div class="chat-shot-details">
+    <div>
+      {{localize "DEEPROCK.Damage"}}:
+      {{#if woundInfo}}<strong>{{woundInfo.name}}</strong> ({{woundInfo.typeLabel}}, {{localize "DEEPROCK.Penalty"}} {{woundInfo.penalty}})
+      {{else}}&mdash;
+      {{/if}}
+    </div>
+    <div>{{localize "DEEPROCK.ArmorPiercing"}}: {{totalArmorPiercing}}</div>
+    {{#if damageModifier}}<div>{{localize "DEEPROCK.DamageModifier"}}: {{damageModifier}}</div>{{/if}}
+  </div>
+  {{/if}}
+  {{/if}}
+
   <div class="chat-result">
     <span class="result-label">{{#if success}}{{localize "DEEPROCK.Hit"}}{{else}}{{localize "DEEPROCK.Miss"}}{{/if}}</span>
     <span class="sl-value">{{localize "DEEPROCK.SL"}} {{successLevelSigned}}</span>
   </div>
+
+  {{/if}}
 </div>

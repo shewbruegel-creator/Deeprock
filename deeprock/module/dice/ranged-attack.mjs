@@ -10,11 +10,12 @@ import {
 import { computeTotalPenalty } from "./skill-test.mjs";
 
 /** Prompt the roller for aim actions, Difficulty Modifier, committed skill
- *  points, and the Perk Slider. */
-async function promptRangedAttackOptions(skillLabel, skillRank) {
+ *  points, and the Perk Slider. `title` is fully composed by the caller so
+ *  it can mention a weapon name when relevant. */
+export async function promptRangedAttackOptions(title, skillRank) {
   try {
     const result = await foundry.applications.api.DialogV2.input({
-      window: { title: game.i18n.format("DEEPROCK.RangedAttackDialogTitle", { skill: skillLabel }) },
+      window: { title },
       content: `
         <div class="form-group">
           <label>${game.i18n.localize("DEEPROCK.AimActions")}</label>
@@ -54,25 +55,22 @@ async function promptRangedAttackOptions(skillLabel, skillRank) {
 }
 
 /**
- * Roll a ranged attack for the given actor and skill key.
+ * Core dice/TN/SL resolution for a ranged attack, with no chat output and
+ * no weapon-specific side effects. Shared by the plain skill roll
+ * (rollRangedAttack) and the weapon-integrated shot (takeShot).
+ *
  * @param {Actor} actor
  * @param {string} skillKey - one of RANGED_WEAPON_SKILLS
+ * @param {object} options - { aimActions, difficultyModifier, committedSkill, perkSlider }
  */
-export async function rollRangedAttack(actor, skillKey) {
-  if (!RANGED_WEAPON_SKILLS.includes(skillKey)) {
-    ui.notifications.error(`Deeprock | Not a ranged weapon skill: ${skillKey}`);
-    return;
-  }
+export async function resolveRangedAttack(actor, skillKey, options) {
+  const { aimActions, difficultyModifier, committedSkill, perkSlider } = options;
 
   const attributeKey = SKILL_TO_ATTRIBUTE[skillKey];
   const skillLabel = SKILL_LABELS[skillKey];
   const attributeLabel = ATTRIBUTE_LABELS[attributeKey];
   const skillRank = actor.system.skills[skillKey]?.value ?? 0;
   const attributeValue = actor.system.attributes[attributeKey]?.value ?? 0;
-
-  const options = await promptRangedAttackOptions(skillLabel, skillRank);
-  if (options === null) return; // cancelled
-  const { aimActions, difficultyModifier, committedSkill, perkSlider } = options;
 
   const totalPenalty = computeTotalPenalty(actor, difficultyModifier);
   let tierIndex = totalPenaltyTierIndex(totalPenalty);
@@ -108,7 +106,10 @@ export async function rollRangedAttack(actor, skillKey) {
 
   // Only one die needs to succeed, so all committed skill points go onto
   // whichever raw die is already lowest - there is no reason to split them.
+  // That same die (its NATURAL, pre-skill value) is also "the selected
+  // die" used for a weapon's reliability/jam check.
   const lowIdx = dice.reduce((best, val, i) => (val < dice[best] ? i : best), 0);
+  const selectedRaw = dice[lowIdx];
   const finalDice = [...dice];
   finalDice[lowIdx] = Math.max(1, finalDice[lowIdx] - committedSkill);
 
@@ -120,21 +121,50 @@ export async function rollRangedAttack(actor, skillKey) {
   // however many points over the TN (negative).
   const successLevel = targetNumber - effective;
 
-  await renderResultCard(actor, {
+  return {
     skillLabel, attributeLabel, attributeValue,
     aimActions, diceCount,
     skillRank, committedSkill,
     totalPenalty, testDifficulty, targetNumber,
-    dice, finalDice, goldenNote, zeroSkillApplied, perkSlider,
+    dice, finalDice, selectedRaw, goldenNote, zeroSkillApplied, perkSlider,
     effective, success, successLevel, roll
-  });
+  };
+}
+
+/**
+ * Roll a plain ranged attack for the given actor and skill key (not tied to
+ * any specific weapon item - no clip/ammo/jam/wound handling).
+ * @param {Actor} actor
+ * @param {string} skillKey - one of RANGED_WEAPON_SKILLS
+ */
+export async function rollRangedAttack(actor, skillKey) {
+  if (!RANGED_WEAPON_SKILLS.includes(skillKey)) {
+    ui.notifications.error(`Deeprock | Not a ranged weapon skill: ${skillKey}`);
+    return;
+  }
+
+  const skillLabel = SKILL_LABELS[skillKey];
+  const skillRank = actor.system.skills[skillKey]?.value ?? 0;
+
+  const title = game.i18n.format("DEEPROCK.RangedAttackDialogTitle", { skill: skillLabel });
+  const options = await promptRangedAttackOptions(title, skillRank);
+  if (options === null) return; // cancelled
+
+  const result = await resolveRangedAttack(actor, skillKey, options);
+  await renderResultCard(actor, result);
 }
 
 function sign(n) {
   return n > 0 ? `+${n}` : `${n}`;
 }
 
-async function renderResultCard(actor, data) {
+/**
+ * Render the shared ranged-attack chat card. `extra` carries optional
+ * weapon-specific fields (weaponName, jammed, woundInfo, totalArmorPiercing,
+ * damageModifier) supplied by takeShot(); a plain skill roll passes none of
+ * these and the card simply omits that content.
+ */
+export async function renderResultCard(actor, data, extra = {}) {
   const diceDisplay = data.dice.map((raw, i) => ({
     raw,
     final: data.finalDice[i],
@@ -151,6 +181,8 @@ async function renderResultCard(actor, data) {
   const content = await foundry.applications.handlebars.renderTemplate(
     "systems/deeprock/templates/chat/ranged-attack.hbs",
     {
+      weaponName: extra.weaponName ?? null,
+      jammed: extra.jammed ?? false,
       skillLabel: data.skillLabel,
       attributeLabel: data.attributeLabel,
       attributeValue: data.attributeValue,
@@ -167,7 +199,10 @@ async function renderResultCard(actor, data) {
       zeroSkillApplied: data.zeroSkillApplied,
       perkSlider: data.perkSlider,
       success: data.success,
-      successLevelSigned: sign(data.successLevel)
+      successLevelSigned: sign(data.successLevel),
+      woundInfo: extra.woundInfo ?? null,
+      totalArmorPiercing: extra.totalArmorPiercing ?? null,
+      damageModifier: extra.damageModifier ?? null
     }
   );
 

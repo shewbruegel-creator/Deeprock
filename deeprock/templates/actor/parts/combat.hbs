@@ -68,6 +68,9 @@
             {{/each}}
           </select>
         </label>
+        <button type="button" class="take-shot-btn" data-action="takeShot" data-item-id="{{weapon.id}}" {{#unless weapon.canFire}}disabled{{/unless}}>
+          <i class="fas fa-crosshairs"></i> {{localize "DEEPROCK.TakeShot"}}
+        </button>
       </div>
     </div>
     {{else}}
